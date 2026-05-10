@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goose Lapa · Gold Standard · Full Narrative SPA</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Raleway:wght@100;300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1A1817; 
+            --accent: #A09B97; 
+            --bg: #F4F1EE; 
+            --white: #FFFFFF; 
+            --muted: #6B6661;
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Raleway', sans-serif;
+            --transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: auto; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: var(--primary); font-family: var(--font-body); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%" height="100%" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            opacity: 0.05; pointer-events: none; z-index: 10000;
+        }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 2.5rem 5%; display: flex; justify-content: space-between; align-items: center;
+            transition: var(--transition);
+        }
+        nav.scrolled { background: rgba(244, 241, 238, 0.98); padding: 1.2rem 5%; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .logo { font-family: var(--font-display); font-size: 2.4rem; color: var(--primary); text-decoration: none; font-weight: 600; letter-spacing: -1.5px; }
+        .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2.5px; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--primary); transition: 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+
+        header { 
+            height: 100vh; width: 100%; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; background: #000;
+        }
+        #hero-video {
+            position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%;
+            width: auto; height: auto; transform: translate(-50%, -50%);
+            object-fit: cover; filter: brightness(0.8);
+        }
+        header::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.4)); z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; text-align: center; color: white; padding: 0 5%; }
+        .hero-content h1 { font-family: var(--font-display); font-size: clamp(3rem, 10vw, 7.5rem); font-weight: 300; font-style: italic; margin-bottom: 2.5rem; line-height: 0.95; }
+        .hero-content h1 span { display: block; font-style: normal; font-weight: 600; }
+        .hero-btns { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        .btn-hero { 
+            padding: 1.2rem 2.5rem; border: 1px solid white; color: white; text-decoration: none; 
+            text-transform: uppercase; font-size: 0.7rem; letter-spacing: 3px; transition: var(--transition);
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(5px);
+        }
+        .btn-hero:hover { background: white; color: black; transform: translateY(-5px); }
+
+        section { padding: 140px 10%; }
+        .sec-title { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.5rem); margin-bottom: 5rem; font-style: italic; text-align: center; font-weight: 300; }
+
+        .spa-nav { display: flex; justify-content: center; gap: 2.5rem; margin-bottom: 4.5rem; }
+        .spa-btn { 
+            background: none; border: none; font-family: var(--font-body); font-size: 0.75rem; 
+            text-transform: uppercase; letter-spacing: 3px; color: var(--muted); cursor: pointer;
+            padding-bottom: 10px; border-bottom: 1px solid transparent; transition: 0.4s;
+        }
+        .spa-btn.active { color: var(--primary); border-bottom: 1px solid var(--primary); }
+
+        #heritage { background: var(--white); display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+        .heritage-img { height: 100%; min-height: 750px; background: url('all1.jpg') center/cover; filter: grayscale(100%); }
+        .heritage-text h2 { text-align: left; margin-bottom: 2rem; font-size: 3.5rem; }
+        .heritage-text p { font-size: 1.25rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.8rem; font-weight: 300; text-align: justify; }
+
+        #gallery { background: var(--bg); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 300px; gap: 20px; }
+        .gallery-item { background-size: cover; background-position: center; filter: grayscale(100%); transition: var(--transition); }
+        .gallery-item:hover { filter: grayscale(0%); transform: scale(0.99); }
+        .gallery-item.hidden { display: none; }
+        .wide { grid-column: span 2; }
+        .tall { grid-row: span 2; }
+
+        #menu { background: var(--white); }
+        .menu-category { display: none; max-width: 950px; margin: 0 auto; }
+        .menu-category.active { display: block; animation: spaFade 0.9s ease forwards; }
+        .menu-item { display: flex; justify-content: space-between; padding: 1.8rem 0; border-bottom: 1px solid #f2f2f2; align-items: flex-start; }
+        .item-name { font-family: var(--font-display); font-size: 1.6rem; font-style: italic; }
+        .item-desc { font-size: 0.8rem; text-transform: uppercase; color: var(--muted); letter-spacing: 1.5px; margin-top: 6px; max-width: 80%; }
+        .item-price { font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; white-space: nowrap; margin-left: 20px; }
+
+        #reservations { background: var(--bg); text-align: center; }
+        .booking-card { max-width: 800px; margin: 0 auto; padding: 80px 60px; border: 1px solid var(--accent); background: var(--white); }
+        .btn-booking { 
+            display: inline-block; padding: 1.5rem 4rem; background: var(--primary); color: white; 
+            text-decoration: none; text-transform: uppercase; letter-spacing: 4px; font-size: 0.8rem; 
+            margin-top: 2rem; transition: 0.4s;
+        }
+        .btn-booking:hover { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+
+        @keyframes spaFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        footer { background: var(--primary); color: #888; padding: 100px 10% 60px; text-align: center; }
+        .footer-logo { font-family: var(--font-display); font-size: 3.5rem; color: white; margin-bottom: 30px; font-style: italic; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 60px; }
+        .footer-col h5 { color: white; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; font-weight: 600; }
+        .footer-col a { color: inherit; text-decoration: none; transition: 0.3s; }
+        .footer-col a:hover { color: white; }
+        .footer-bottom { border-top: 1px solid #2a2a2a; padding-top: 40px; font-size: 0.65rem; letter-spacing: 2px; display: flex; justify-content: space-between; }
+
+        @media (max-width: 1024px) {
+            #heritage { grid-template-columns: 1fr; }
+            .heritage-img { height: 400px; min-height: 400px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero-btns { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">Goose.</a>
+        <div class="nav-links">
+            <a href="#heritage" data-pt="Herança" data-en="Heritage">Herança</a>
+            <a href="#gallery" data-pt="Galeria" data-en="Gallery">Galeria</a>
+            <a href="#menu" data-pt="A Carta" data-en="The Menu">A Carta</a>
+            <a href="#reservations" data-pt="Reservar" data-en="Booking">Reservar</a>
+            <button onclick="toggleLang()" style="background:none; border: 1px solid var(--primary); padding: 5px 14px; font-size: 0.7rem; font-weight: 700; color: var(--primary); cursor: pointer;">EN</button>
+        </div>
+    </nav>
+
+    <header id="hero">
+        <video autoplay muted loop playsinline id="hero-video">
+            <source src="goose.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content reveal active">
+            <h1 data-pt="Mais um Martini para a <span>Mesa Quatro.</span>" data-en="One More Martini for <span>Table Four.</span>">Mais um Martini para a <span>Mesa Quatro.</span></h1>
+            <div class="hero-btns">
+                <a href="#menu" class="btn-hero" data-pt="A Carta" data-en="The Menu">A Carta</a>
+                <a href="#reservations" class="btn-hero" data-pt="Reservar" data-en="Book Table">Reservar</a>
+                <a href="#heritage" class="btn-hero" data-pt="Nossa Origem" data-en="Our Origin">Nossa Origem</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="heritage">
+        <div class="heritage-img reveal"></div>
+        <div class="heritage-text reveal">
+            <h2 class="sec-title" data-pt="Sabor com História" data-en="Taste with History">Sabor com História</h2>
+            <p data-pt="No GOOSE Lapa, cada mesa conta uma história. Nascido de anos vividos entre Nova Iorque, Los Angeles e Lisboa, o Goose reúne a energia dos grandes bistrôs urbanos com a alma de um verdadeiro ponto de encontro de bairro. Situado no coração da Lapa, o restaurante foi criado como um espaço onde jantares longos, pratos partilhados, bom vinho e conversas espontâneas fluem naturalmente pela noite dentro."
+               data-en="At GOOSE Lapa, every table tells a story. Born from years spent between New York, Los Angeles and Lisbon, Goose brings together the energy of great city bistros with the soul of a true neighbourhood gathering place. Set in the heart of Lapa, the restaurant was created as a space where long dinners, shared plates, good wine and spontaneous conversations flow naturally into the night.">
+               No GOOSE Lapa, cada mesa conta uma história. Nascido de anos vividos entre Nova Iorque, Los Angeles e Lisboa, o Goose reúne a energia dos grandes bistrôs urbanos com a alma de um verdadeiro ponto de encontro de bairro. Situado no coração da Lapa, o restaurante foi criado como um espaço onde jantares longos, pratos partilhados, bom vinho e conversas espontâneas fluem naturalmente pela noite dentro.
+            </p>
+            <p data-pt="O que outrora foi um pequeno café local tornou-se uma sala de jantar quente e íntima, moldada pela comunidade, música e cozinha contemporânea. O Goose foca-se menos na formalidade e mais na atmosfera — a sensação de chegar para jantar e ficar muito mais tempo do que o planeado."
+               data-en="What was once a small local café became a warm, intimate dining room shaped by community, music and contemporary cuisine. Goose is less about formality and more about atmosphere — the feeling of arriving for dinner and staying far longer than planned.">
+               O que outrora foi um pequeno café local tornou-se uma sala de jantar quente e íntima, moldada pela comunidade, música e cozinha contemporânea. O Goose foca-se menos na formalidade e mais na atmosfera — a sensação de chegar para jantar e ficar muito mais tempo do que o planeado.
+            </p>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="sec-title" data-pt="Arquivo Visual" data-en="Visual Archive">Arquivo Visual</h2>
+        <div class="spa-nav">
+            <button class="spa-btn active" onclick="filterGallery('all')" data-pt="Tudo" data-en="All">Tudo</button>
+            <button class="spa-btn" onclick="filterGallery('food')" data-pt="Comida" data-en="Food">Comida</button>
+            <button class="spa-btn" onclick="filterGallery('drink')" data-pt="Bebidas" data-en="Drinks">Bebidas</button>
+        </div>
+        
+        <div class="gallery-grid reveal">
+            <div class="gallery-item all wide tall" style="background-image:url('all1.jpg')"></div>
+            <div class="gallery-item all" style="background-image:url('all2.jpg')"></div>
+            <div class="gallery-item all" style="background-image:url('all3.jpg')"></div>
+            <div class="gallery-item all wide" style="background-image:url('all4.jpg')"></div>
+            <div class="gallery-item all" style="background-image:url('all5.jpg')"></div>
+            <div class="gallery-item all" style="background-image:url('all6.jpg')"></div>
+            <div class="gallery-item all" style="background-image:url('all7.jpg')"></div>
+            <div class="gallery-item food hidden tall" style="background-image:url('food1.jpg')"></div>
+            <div class="gallery-item food hidden" style="background-image:url('food2.jpg')"></div>
+            <div class="gallery-item food hidden" style="background-image:url('food3.jpg')"></div>
+            <div class="gallery-item food hidden wide" style="background-image:url('food4.jpg')"></div>
+            <div class="gallery-item food hidden" style="background-image:url('food5.jpg')"></div>
+            <div class="gallery-item food hidden" style="background-image:url('food6.jpg')"></div>
+            <div class="gallery-item food hidden" style="background-image:url('food7.jpg')"></div>
+            <div class="gallery-item food hidden" style="background-image:url('food8.jpg')"></div>
+            <div class="gallery-item drink hidden wide" style="background-image:url('drink1.jpg')"></div>
+            <div class="gallery-item drink hidden" style="background-image:url('drink2.jpg')"></div>
+            <div class="gallery-item drink hidden tall" style="background-image:url('drink3.jpg')"></div>
+            <div class="gallery-item drink hidden" style="background-image:url('drink4.jpg')"></div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="sec-title" data-pt="A Curadoria" data-en="The Curation">A Curadoria</h2>
+        <div class="spa-nav">
+            <button class="spa-btn m-tab active" onclick="showMenu('m-food')" data-pt="Cozinha" data-en="Kitchen">Cozinha</button>
+            <button class="spa-btn m-tab" onclick="showMenu('m-dessert')" data-pt="Sobremesas" data-en="Desserts">Sobremesas</button>
+        </div>
+
+        <div id="m-food" class="menu-category active">
+            <div class="menu-item"><div><span class="item-name" data-pt="Trilogia de Ostras" data-en="Oyster Trio">Trilogia de Ostras</span></div><span class="item-price">8€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Soupe à l'oignon" data-en="Soupe à l'oignon">Soupe à l'oignon</span></div><span class="item-price">9€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Batatas Trufadas c/ Mayo Picante" data-en="Truffled potato wedges w/ spicy mayo">Batatas Trufadas c/ Mayo Picante</span></div><span class="item-price">8€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Burrata c/ Tomate Seco, Figos e Dióspiro" data-en="Burrata w/ sun-dried tomatoes, figs, persimmon">Burrata c/ Tomate Seco, Figos e Dióspiro</span><p class="item-desc" data-pt="Frutos secos e ervas frescas" data-en="Nuts and fresh herbs">Frutos secos e ervas frescas</p></div><span class="item-price">16€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Crudo de Atum c/ Ameixa" data-en="Tuna crudo w/ plum">Crudo de Atum c/ Ameixa</span></div><span class="item-price">18€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Steak Tartare" data-en="Steak Tartare">Steak Tartare</span><p class="item-desc" data-pt="Nozes, Shiitake e Grana Padano" data-en="Nuts, shiitake, grana padano">Nozes, Shiitake e Grana Padano</p></div><span class="item-price">18€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Sanduíche de Roast Beef" data-en="Roast Beef Sandwich">Sanduíche de Roast Beef</span><p class="item-desc" data-pt="Com maionese picante" data-en="With spicy mayo">Com maionese picante</p></div><span class="item-price">16€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Sanduíche de Coração de Couve" data-en="Heart of cabbage sandwich">Sanduíche de Coração de Couve</span><p class="item-desc" data-pt="Frutti di cappero, iogurte de ervas e gorgonzola" data-en="Frutti di cappero, fresh herb yogurt, gorgonzola">Frutti di cappero, iogurte de ervas e gorgonzola</p></div><span class="item-price">15€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Salada de Funcho e Laranja" data-en="Fennel & Orange Salad">Salada de Funcho e Laranja</span><p class="item-desc" data-pt="Cebola roxa, azeitona, pesto de beterraba e kale tostada" data-en="Red onion, olive, beetroot pesto and toasted kale">Cebola roxa, azeitona, pesto de beterraba e kale tostada</p></div><span class="item-price">16€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Roast Beef Especial" data-en="Special Roast Beef">Roast Beef Especial</span><p class="item-desc" data-pt="Molho de anchovas, nozes, guindillas e rúcula" data-en="Anchovy sauce, walnuts, guindilla peppers, arugula">Molho de anchovas, nozes, guindillas e rúcula</p></div><span class="item-price">16€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Lobster Roll" data-en="Lobster Roll">Lobster Roll</span><p class="item-desc" data-pt="Coleslaw e pedaços de morcela crocante" data-en="Coleslaw & crispy morcela bits">Coleslaw e pedaços de morcela crocante</p></div><span class="item-price">23€</span></div>
+        </div>
+
+        <div id="m-dessert" class="menu-category">
+            <div class="menu-item"><div><span class="item-name" data-pt="Bolo Malva" data-en="Malva Pudding">Bolo Malva</span><p class="item-desc" data-pt="Ganache de iogurte e dióspiro" data-en="Yogurt ganache and persimmon">Ganache de iogurte e dióspiro</p></div><span class="item-price">8€</span></div>
+            <div class="menu-item"><div><span class="item-name" data-pt="Terrina de Chocolate" data-en="Chocolate Terrine">Terrina de Chocolate</span><p class="item-desc" data-pt="Uvas balsâmicas, chantilly e praliné" data-en="Balsamic grapes, whipped cream and praliné">Uvas balsâmicas, chantilly e praliné</p></div><span class="item-price">8€</span></div>
+        </div>
+    </section>
+
+    <section id="reservations">
+        <div class="booking-card reveal">
+            <h2 class="sec-title" style="margin-bottom: 2rem;" data-pt="Sente-se Connosco" data-en="Join Our Table">Sente-se Connosco</h2>
+            <p data-pt="As mesas na Lapa são limitadas. Garanta o seu lugar na nossa mesa bilingue e honesta."
+               data-en="Tables in Lapa are limited. Secure your spot at our honest and bilingual table.">
+               As mesas na Lapa são limitadas. Garanta o seu lugar na nossa mesa bilingue e honesta.
+            </p>
+            <a href="https://widget.thefork.com/pt-PT/7ed9c7c8-8365-4adf-bd77-a03554ebe1d6?step=date&utm_source=gooselapa.com" 
+               target="_blank" class="btn-booking" data-pt="Efetuar Reserva" data-en="Make a Reservation">Efetuar Reserva</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Goose.</div>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5 data-pt="Localização" data-en="Location">Localização</h5>
+                <p><a href="https://maps.app.goo.gl/YourMapLinkHere" target="_blank">R. dos Remedios à Lapa 19<br>1200-782 Lisboa</a></p>
+            </div>
+            <div class="footer-col">
+                <h5 data-pt="Horário" data-en="Schedule">Horário</h5>
+                <p data-pt="Terça a Sábado" data-en="Tuesday to Saturday">Terça a Sábado</p>
+                <p>18:30 — 00:00</p>
+            </div>
+            <div class="footer-col">
+                <h5 data-pt="Social" data-en="Social">Social</h5>
+                <p><a href="https://www.instagram.com/gooselapa" target="_blank">@gooselapa</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 GOOSE LAPA · GOLD STANDARD SPA</p>
+            <p>LISBOA, PORTUGAL</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const btns = document.querySelectorAll('#gallery .spa-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+            items.forEach(item => {
+                item.classList.add('hidden');
+                if(item.classList.contains(category)) item.classList.remove('hidden');
+            });
+        }
+
+        function showMenu(id) {
+            const categories = document.querySelectorAll('.menu-category');
+            const tabs = document.querySelectorAll('.m-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+            categories.forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        let lang = 'pt';
+        function toggleLang() {
+            lang = lang === 'pt' ? 'en' : 'pt';
+            document.querySelectorAll('[data-pt]').forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${lang}`);
+            });
+            document.querySelector('nav button').innerText = lang === 'pt' ? 'EN' : 'PT';
+        }
+
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+        });
+    </script>
+</body>
+</html>
